@@ -1,48 +1,52 @@
-# csxm
+简体中文 | [English](./README.md)
 
-This template should help get you started developing with Vue 3 in Vite.
+>注意:
+本项目是基于@univerjs(0.25.0版本)完成
 
-## Recommended IDE Setup
+## 介绍
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+本项目基于[Luckyexcel](https://github.com/dream-num/Luckyexcel)的导入，添加了[Luckysheet](https://github.com/mengshukeji/Luckysheet)数据结构转换为[Univer](https://github.com/dream-num/univer)数据结构，可以直接导入后返回Univer所需的数据结构，并且本项目还实现了基于Univer的导出功能，支持导出.xlsx和.csv格式文件
 
-## Recommended Browser Setup
+## 特性
+支持Univer导入excel和导出excel/csv适配列表
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- 单元格样式
+- 单元格边框
+- 单元格格式，如数字格式、日期、百分比等
+- 公式
+- 条件格式
+- 排序
+- 筛选
+- 单元格图片、浮动图片
 
-## Type Support for `.vue` Imports in TS
+### 计划
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+目标是支持所有Univer支持的特性
 
-## Customize configuration
+- 数据透视表
+- 图表
+- 批注
 
-See [Vite Configuration Reference](https://vite.dev/config/).
 
-## Project Setup
+## 开发
 
-```sh
+### 环境
+[Node.js](https://nodejs.org/en/) Version >= 6 
+
+### 安装
+```
 pnpm install
 ```
-
-### Compile and Hot-Reload for Development
-
-```sh
+### 开发
+```
 pnpm dev
 ```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
+### 打包
+```
 pnpm build
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+项目中使用了第三方插件：[JSZip](https://github.com/Stuk/jszip)，感谢！
 
-```sh
-pnpm lint
-```
+## 贡献者和感谢
+- [@dream-num](https://github.com/dream-num)
