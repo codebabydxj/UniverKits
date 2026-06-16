@@ -268,7 +268,6 @@ export function getColor(color: Element, styles: IStyleCollections, type: string
   let indexed = attrList.indexed, rgb = attrList.rgb, theme = attrList.theme, tint = attrList.tint;
   let bg;
   if (indexed != null) {
-    console.log(indexedColorsList, 555555);
     let indexedNum = parseInt(indexed);
     bg = indexedColorsList[indexedNum];
     if (bg != null) {

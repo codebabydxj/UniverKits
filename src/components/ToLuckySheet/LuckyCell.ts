@@ -1,4 +1,4 @@
-import { IluckyImageDefault, IluckySheetborderInfoCellForImp } from "./ILucky";
+import { IluckyImageDefault, IluckySheetborderInfoCellForImp, IluckySheetCelldataValue } from "./ILucky";
 import { ReadXml, Element, IStyleCollections, getColor, getlineStringAttr } from "../../hooks/LuckExcel/readXml";
 import { getXmlAttibute, getcellrange, escapeCharacter, isChinese, isJapanese, isKoera, getPxByEMUs, replaceSpecialWrap } from "@/utils";
 import { ST_CellType, cellImagesRels } from "./Constant"
@@ -77,7 +77,7 @@ export class LuckySheetCelldata extends LuckySheetCelldataBase {
     let clrScheme = this.styles["clrScheme"] as Element[];
 
     let sharedStrings = this.sharedStrings;
-    let cellValue = new LuckySheetCelldataValue();
+    let cellValue: any = new LuckySheetCelldataValue();
 
     if (f != null) {
       let formula = f[0], attrList = formula.attributeList;
@@ -238,10 +238,11 @@ export class LuckySheetCelldata extends LuckySheetCelldataBase {
         let font = fonts[fontIdNum];
         if (font != null) {
           const { cellValue: fontStyle, familyFont: family } = getFontStyle(font, this.styles)
-          cellValue = {
-            ...cellValue,
-            ...fontStyle
-          }
+          Object.keys(fontStyle).forEach((key: any) => {
+            if (fontStyle[key as keyof IluckySheetCelldataValue] != null || fontStyle[key as keyof IluckySheetCelldataValue] != undefined) {
+              cellValue[key] = fontStyle[key as keyof IluckySheetCelldataValue]
+            }
+          })
           familyFont = family as any;
         }
       }
