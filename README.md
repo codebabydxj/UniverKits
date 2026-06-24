@@ -8,7 +8,7 @@
 本项目基于[Luckyexcel](https://github.com/dream-num/Luckyexcel)的导入，添加了[Luckysheet](https://github.com/mengshukeji/Luckysheet)数据结构转换为[Univer](https://github.com/dream-num/univer)数据结构，可以直接导入后返回Univer所需的数据结构，并且本项目还实现了基于Univer的导出功能，支持导出.xlsx和.csv格式文件
 
 ## 特性
-支持Univer导入excel和导出excel/csv适配列表
+支持Univer导入excel和导出excel
 
 - 单元格样式
 - 单元格边框

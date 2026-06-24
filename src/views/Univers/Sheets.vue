@@ -179,7 +179,7 @@ const initSheets = () => {
   univer.registerPlugin(UniverSheetsNoteUIPlugin)
   univer.registerPlugin(UniverWatermarkPlugin, {
     textWatermarkSettings: {
-      content: 'Hello, UniverSheets',
+      content: 'UniverKits',
       fontSize: 16,
       color: 'rgb(0,0,0)',
       bold: false,
