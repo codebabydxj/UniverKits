@@ -14,16 +14,16 @@
 </template>
 
 <script setup lang="ts">
-import { LocaleType, mergeLocales, Univer, UniverInstanceType } from "@univerjs/core"
+import { LocaleType, mergeLocales, Univer, UniverInstanceType, WrapStrategy } from "@univerjs/core"
 import { FUniver } from "@univerjs/core/facade"
 import DesignZhCN from "@univerjs/design/locale/zh-CN"
 import { UniverDocsPlugin } from "@univerjs/docs"
 import { UniverDocsUIPlugin } from "@univerjs/docs-ui"
 import DocsUIZhCN from "@univerjs/docs-ui/locale/zh-CN"
 import { UniverFormulaEnginePlugin } from "@univerjs/engine-formula"
-import { UniverRenderEnginePlugin } from "@univerjs/engine-render"
+import { UniverRenderEnginePlugin, DeviceInputEventType } from "@univerjs/engine-render"
 import FindReplaceZhCN from "@univerjs/find-replace/locale/zh-CN"
-import { UniverSheetsPlugin } from "@univerjs/sheets"
+import { UniverSheetsPlugin, SelectionMoveType, SetSelectionsOperation } from "@univerjs/sheets"
 import { UniverSheetsConditionalFormattingUIPlugin } from "@univerjs/sheets-conditional-formatting-ui"
 import SheetsConditionalFormattingUIZhCN from "@univerjs/sheets-conditional-formatting-ui/locale/zh-CN"
 import { UniverSheetsCrosshairHighlightPlugin } from "@univerjs/sheets-crosshair-highlight"
@@ -90,11 +90,14 @@ import { ref, onMounted, nextTick, onBeforeMount, toRaw } from "vue"
 import LuckyExcel from "@zwight/luckyexcel"
 import { LuckyUniver } from "@/hooks/LuckExcel"
 import { startLoading, endLoading } from "@/utils/fullLoading"
+import { debounce } from "lodash"
 
 const univerContain = ref<HTMLElement | string | undefined>();
 const sheetsMaxHeight = ref("calc(100vh - 32px)");
 const _univer = ref<Univer | null>(null);
 const univerAPI: any = ref(null);
+const univerSource: any = ref({})
+const sheetRange: any = ref(null)
 const loading = ref(false)
 
 onMounted(() => {
@@ -111,9 +114,11 @@ const destroyUniver = async () => {
   toRaw(_univer.value)?.dispose()
   _univer.value = null
   univerAPI.value = null
+  univerSource.value = {}
+  sheetRange.value = null
 }
 
-const initSheets = () => {
+const initSheets = async () => {
   if (!univerContain.value) {
     throw new Error("报表容器未初始化完成！！！");
   }
@@ -201,15 +206,116 @@ const initSheets = () => {
   univer.createUnit(UniverInstanceType.UNIVER_SHEET, DEFAULT_WORKBOOK_DATA)
 
   // 创建 Facade API 实例
-  univerAPI.value = FUniver.newAPI(univer);
+  univerAPI.value = FUniver.newAPI(univer)
+
+  // 初始化 Univer 表格信息
+  univerSource.value = await getUniverInfo()
+
+  // 初始化默认样式
+  setSheetsDefaultStyles()
+
+  // 初始化执行命令操作
+  handleCommandExecuted()
 }
 
-const getUniverSnapshot = () => {
+const setSheetsDefaultStyles = () => {
+  if (!univerAPI.value) throw Error('工作簿未初始化');
+  const range = univerSource.value.activeSheet!.getRange(0, 0, 100, 50);
+
+  range!.setFontFamily("宋体");
+  range!.setWrapStrategy(WrapStrategy.WRAP);
+  range!.setVerticalAlignment("middle");
+  range!.setHorizontalAlignment("left");
+}
+
+const getUniverInfo = async () => {
   const activeWorkbook = univerAPI.value?.getActiveWorkbook();
   if (!activeWorkbook) {
     throw new Error('工作簿未初始化');
   }
-  return activeWorkbook.save();
+  const activeSheet = activeWorkbook.getActiveSheet();
+  return {
+    activeWorkbook: activeWorkbook,
+    activeSheet: activeSheet,
+    unitId: activeWorkbook.getId(),
+    subUnitId: activeSheet.getSheetId(),
+    snapshot: activeWorkbook.save(),
+    sheetName: activeSheet.getSheetName()
+  }
+};
+
+const handleCommandExecuted = () => {
+  if (!univerAPI.value) throw Error('工作簿未初始化');
+
+  univerAPI.value.onCommandExecuted((command: any) => {
+    const { id, type, params } = command;
+
+    if (id === SetSelectionsOperation.id && params.type === SelectionMoveType.MOVE_END) {
+      // 单击sheet
+      handleClick(command);
+    }
+
+    //该 command id 未导出，用字符串代替
+    if (id === "sheet.operation.set-cell-edit-visible") {
+      // 双击sheets
+      if (params.eventType === DeviceInputEventType.Dblclick) {
+        handleDbClick?.();
+      }
+    }
+  })
+}
+
+// 单击单元格
+const handleClick = debounce((command: any) => {
+  console.log("单击表格---------");
+  selectSheetsInfo();
+}, 100);
+
+// 双击单元格
+const handleDbClick = debounce(() => {
+  console.log("双击表格---------");
+  selectSheetsInfo();
+}, 100);
+
+const selectSheetsInfo = () => {
+  const selection = univerAPI.value
+    .getActiveWorkbook()
+    .getActiveSheet()
+    .getSelection();
+  sheetRange.value = selection.getActiveRange();
+
+  /**
+   * 设置范围值，  如果清理范围值， 参数赋为null
+   * */
+  // sheetRange.value.setFontWeight('bold')
+  // sheetRange.value.setFontLine('underline')
+  // sheetRange.value.setFontFamily('Arial')
+  // sheetRange.value.setFontSize(24)
+  // sheetRange.value.setFontColor('red')
+
+  console.log(
+    "{",
+    "\n",
+    "当前选中val值---->",
+    sheetRange.value.getValue(true),
+    "\n",
+    "x---->",
+    sheetRange.value.getColumn(),
+    "\n",
+    "y---->",
+    sheetRange.value.getRow(),
+    "\n",
+    "宽度(单元格数)---->",
+    sheetRange.value.getWidth(),
+    "\n",
+    "高度(单元格数)---->",
+    sheetRange.value.getHeight(),
+    "\n",
+    "单元格数据---->",
+    sheetRange.value.getCellData(),
+    "\n",
+    "}"
+  );
 };
 
 const importExcel = (file: any) => {
@@ -226,9 +332,8 @@ const importExcel = (file: any) => {
 
 const exportExcel = async (fileName: any = '') => {
   loading.value = true
-  const _snapshot = await getUniverSnapshot()
   LuckyUniver.transformUniverToExcel({
-    snapshot: _snapshot,
+    snapshot: univerSource.value.snapshot,
     fileName: fileName || `excel_${(new Date).getTime()}.xlsx`,
     getBuffer: false, // 设为 true 时不会下载文件，仅返回文件的缓冲数据；设为 false 时则直接下载文件
     success: (buffer: any) => {
