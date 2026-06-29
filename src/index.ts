@@ -1,8 +1,8 @@
 import exceljs from "@zwight/exceljs";
 import { WorkBook } from "@/hooks/LuckExcel/workbook";
 import type { IWorkbookData } from "@univerjs/core";
-import { HandleZip } from "./handleZip";
-import { IuploadfileList } from "./interface";
+import { HandleZip } from "@/hooks/LuckExcel/handleZip";
+import { IuploadfileList } from "@/hooks/LuckExcel/interface";
 import { LuckyFile } from "@/hooks/LuckExcel/luckyFile";
 import { UniverWorkBook } from "@/components/LuckyToUniver/UniverWorkBook";
 
@@ -63,22 +63,18 @@ export class LuckyUniver {
   ) {
     let handleZip: HandleZip = new HandleZip(excelFile);
     handleZip.unzipFile((files: IuploadfileList) => {
-      console.log('input------>', files);
       let luckyFile = new LuckyFile(files, excelFile.name);
-      console.log(luckyFile, 55555555555);
       let luckysheetfile = luckyFile.Parse();
       let exportJson = JSON.parse(luckysheetfile);
-      console.log('output---->', exportJson, files)
       if (callback != undefined) {
         const univerData = new UniverWorkBook(exportJson)
-        console.log(univerData, 99999999);
         callback(univerData.mode, luckysheetfile);
       }
     }, (err: Error) => {
       if (errorHandler) {
         errorHandler(err);
       } else {
-        console.error(err);
+        throw new Error(err as any);
       }
     });
   }

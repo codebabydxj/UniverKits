@@ -1,19 +1,45 @@
 {
-  "name": "univer-kits",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
+  "name": "@hllight/univer-kits",
+  "version": "1.0.1",
+  "description": "An excel import and export library adapted to Luckysheet",
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "run-p type-check \"build-only {@}\" --",
-    "preview": "vite preview",
-    "build-only": "vite build",
-    "type-check": "vue-tsc --build",
-    "lint": "run-s lint:*",
-    "lint:oxlint": "oxlint . --fix",
-    "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite dev",
+    "build": "vite build",
+    "pack": "npm pack"
   },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.umd.cjs"
+    },
+    "./global": {
+      "types": "./dist/index.d.ts"
+    },
+    "./dist/style.css": {
+      "import": "./dist/style.css"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "style": "./dist/style.css",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "keywords": [
+    "Luckysheet",
+    "excel"
+  ],
+  "author": "shayudog@gmail.com",
+  "homepage": "https://github.com/codebabydxj/UniverKits",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codebabydxj/UniverKits.git"
+  },
+  "license": "MIT",
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
     "@progress/jszip-esm": "^1.0.4",
@@ -81,22 +107,15 @@
     "sass-embedded": "^1.99.0",
     "typescript": "~6.0.0",
     "vite": "^8.0.16",
+    "vite-plugin-dts": "^5.0.3",
     "vite-plugin-vue-devtools": "^8.1.2",
     "vue-tsc": "^3.3.3"
   },
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
-  },
-  "browserslist": {
-    "production": [
-      "> 1%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 2 chrome version",
-      "last 2 firefox version",
-      "last 2 safari version"
-    ]
+  "peerDependencies": {
+    "element-plus": ">=2.14.1",
+    "pinia": ">=3.0.4",
+    "vite": ">=8.0.16",
+    "vue": ">=3.5.35",
+    "vue-router": ">=5.1.0"
   }
 }

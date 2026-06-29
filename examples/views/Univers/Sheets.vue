@@ -66,7 +66,7 @@ import "@univerjs/sheets/facade"
 import "@univerjs/sheets-formula/facade"
 import "@univerjs/sheets-numfmt/facade"
 
-import { WORKBOOK_DATA, DEFAULT_WORKBOOK_DATA } from "../../utils/sheetData"
+import { WORKBOOK_DATA, DEFAULT_WORKBOOK_DATA } from "../../../src/utils/sheetData"
 
 import "@univerjs/design/lib/index.css"
 import "@univerjs/ui/lib/index.css"
@@ -88,8 +88,8 @@ import "@univerjs/sheets-crosshair-highlight/lib/index.css"
 
 import { ref, onMounted, nextTick, onBeforeMount, toRaw } from "vue"
 import LuckyExcel from "@zwight/luckyexcel"
-import { LuckyUniver } from "@/hooks/LuckExcel"
-import { startLoading, endLoading } from "@/utils/fullLoading"
+import { LuckyUniver } from "../../../src/index"
+import { startLoading, endLoading } from "../../../src/utils/fullLoading"
 import { debounce } from "lodash"
 
 const univerContain = ref<HTMLElement | string | undefined>();
@@ -332,8 +332,9 @@ const importExcel = (file: any) => {
 
 const exportExcel = async (fileName: any = '') => {
   loading.value = true
+  const snapshot: any = (await getUniverInfo()).snapshot
   LuckyUniver.transformUniverToExcel({
-    snapshot: univerSource.value.snapshot,
+    snapshot,
     fileName: fileName || `excel_${(new Date).getTime()}.xlsx`,
     getBuffer: false, // 设为 true 时不会下载文件，仅返回文件的缓冲数据；设为 false 时则直接下载文件
     success: (buffer: any) => {

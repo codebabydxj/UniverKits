@@ -4,6 +4,8 @@ import { defineConfig, loadEnv, UserConfig, ConfigEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import dts from 'vite-plugin-dts'
+import { resolve } from 'path'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
@@ -13,17 +15,55 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       vue(),
       vueJsx(),
       vueDevTools(),
+      dts({
+        cleanVueFileName: true,
+        insertTypesEntry: true,
+      }),
     ],
     server: {
       cors: true,
       port: 5000,
       host: true,
-    },
-    resolve: {
-      alias: {
-        '@': fileURLToPath(new URL('./src', import.meta.url))
+      proxy: {
+        "/api": {
+          target: env.VITE_PROXY,
+          changeOrigin: true,
+        },
       },
     },
+    resolve: {
+      alias: [
+        {
+          find: "@",
+          replacement: resolve(__dirname, "src"),
+        },
+      ],
+    },
+    build: {
+      target: "modules",
+      minify: true,
+      emptyOutDir: true,
+      rollupOptions: {
+        // 忽略打包vue文件
+        external: [
+          "vue",
+          "pinia",
+          "axios",
+          "element-plus",
+          "vue-router",
+          "crypto-js",
+          "sass",
+          "dayjs",
+          "lodash",
+        ],
+      },
+      lib: {
+        entry: resolve(__dirname, "src/index.ts"),
+        formats: ["es", "cjs", "umd"],
+        name: "UniverKits",
+        fileName: "index",
+      },
+    }
   };
 });
 
