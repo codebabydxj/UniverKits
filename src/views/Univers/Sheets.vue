@@ -332,8 +332,9 @@ const importExcel = (file: any) => {
 
 const exportExcel = async (fileName: any = '') => {
   loading.value = true
+  const snapshot: any = (await getUniverInfo()).snapshot
   LuckyUniver.transformUniverToExcel({
-    snapshot: univerSource.value.snapshot,
+    snapshot,
     fileName: fileName || `excel_${(new Date).getTime()}.xlsx`,
     getBuffer: false, // 设为 true 时不会下载文件，仅返回文件的缓冲数据；设为 false 时则直接下载文件
     success: (buffer: any) => {
