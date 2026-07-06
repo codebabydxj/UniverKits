@@ -1,6 +1,6 @@
 {
-  "name": "@hllight/univer-kits",
-  "version": "1.0.1",
+  "name": "nuxt-univer-kits",
+  "version": "1.0.0",
   "description": "An excel import and export library adapted to Luckysheet",
   "main": "dist/index.cjs",
   "module": "dist/index.js",
