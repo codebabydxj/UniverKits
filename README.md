@@ -1,4 +1,4 @@
-简体中文 | [English](./README.md)
+简体中文 | [English](./README-US.md)
 
 >注意:
 本项目是基于@univerjs(0.25.0版本)完成
@@ -28,6 +28,46 @@
 - 批注
 
 
+## 用法
+
+### ES 和 Node.js
+
+#### 安装
+```shell
+npm install @hllight/univer-kits
+```
+
+#### ES导入
+```js
+import LuckyUniver from '@hllight/univer-kits'
+
+// 导入excel到univer
+LuckyUniver.transformExcelToUniver(
+  file,
+  async (exportJson: any) => {
+    // 转换后获取工作表数据
+  },
+  (error: any) => {
+    //如果抛出任何错误，则处理错误
+  }
+);
+
+// 导出Univer到XLSX文件
+// getBuffer：true不会下载文件，只会返回文件的buffer数据，false会直接下载
+LuckyExcel.transformUniverToExcel({
+  snapshot,
+  fileName,
+  getBuffer: true,
+  success: (buffer: Buffer) => {
+    console.log('success');
+  },
+  error: (error: Error) => {
+    console.log('error', error);
+  },
+});
+```
+
+
 ## 开发
 
 ### 环境
@@ -35,15 +75,15 @@
 
 ### 安装
 ```
-pnpm install
+pnpm install | npm install
 ```
 ### 开发
 ```
-pnpm dev
+pnpm dev | npm run dev
 ```
 ### 打包
 ```
-pnpm build
+pnpm build | npm run build
 ```
 
 项目中使用了第三方插件：[JSZip](https://github.com/Stuk/jszip)，感谢！
