@@ -40,7 +40,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       ],
     },
     build: {
-      target: "modules",
+      target: "esnext",
       minify: true,
       emptyOutDir: true,
       rollupOptions: {
@@ -51,11 +51,15 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           "axios",
           "element-plus",
           "vue-router",
-          "crypto-js",
           "sass",
           "dayjs",
           "lodash",
         ],
+        output: {
+          globals: {
+            dayjs: 'dayjs'
+          },
+        }
       },
       lib: {
         entry: resolve(__dirname, "src/index.ts"),
