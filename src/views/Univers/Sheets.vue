@@ -88,7 +88,8 @@ import "@univerjs/sheets-crosshair-highlight/lib/index.css"
 
 import { ref, onMounted, nextTick, onBeforeMount, toRaw } from "vue"
 import LuckyExcel from "@zwight/luckyexcel"
-import { LuckyUniver } from "@/hooks/LuckExcel"
+// import { LuckyUniver } from "@/hooks/LuckExcel"
+import { LuckyUniver } from "nuxt-univer-kits"
 import { startLoading, endLoading } from "@/utils/fullLoading"
 import { debounce } from "lodash"
 

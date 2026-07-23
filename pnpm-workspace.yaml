@@ -1,3 +1,5 @@
 allowBuilds:
   '@parcel/watcher': false
   protobufjs: false
+minimumReleaseAgeExclude:
+  - nuxt-univer-kits@1.0.0
